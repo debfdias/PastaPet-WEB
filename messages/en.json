@@ -351,7 +351,8 @@
     },
     "success": {
       "profileUpdated": "Profile updated successfully"
-    }
+    },
+    "manageCollaborators": "Manage collaborators"
   },
   "examModal": {
     "title": "Add Exam",
@@ -706,5 +707,26 @@
       "training": "Training"
     },
     "linkActive": "Link is active"
+  },
+  "collaborators": {
+    "title": "Collaborators",
+    "subtitle": "People who can help manage your pets",
+    "invitationsTitle": "Invitations for you",
+    "invitedBy": "{name} invited you to help care for their pets",
+    "acceptInvite": "Accept",
+    "accepted": "Invitation accepted",
+    "inviteTitle": "Invite someone",
+    "inviteDescription": "They will get full access to your pets — with their own login.",
+    "emailPlaceholder": "email@example.com",
+    "inviteButton": "Invite",
+    "invitedSuccess": "Invitation sent",
+    "membersTitle": "Your collaborators",
+    "noMembers": "No collaborators yet.",
+    "pending": "Pending",
+    "active": "Active",
+    "remove": "Remove",
+    "removed": "Collaborator removed",
+    "errorGeneric": "Something went wrong",
+    "invalidEmail": "Enter a valid email"
   }
 }
