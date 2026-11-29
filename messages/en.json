@@ -358,7 +358,9 @@
     },
     "success": {
       "profileUpdated": "Profile updated successfully"
-    }
+    },
+    "manageCollaborators": "Manage collaborators",
+    "viewActivity": "View activity"
   },
   "examModal": {
     "title": "Add Exam",
@@ -713,5 +715,53 @@
       "training": "Training"
     },
     "linkActive": "Link is active"
+  },
+  "collaborators": {
+    "title": "Collaborators",
+    "subtitle": "People who can help manage your pets",
+    "invitationsTitle": "Invitations for you",
+    "invitedBy": "{name} invited you to help care for their pets",
+    "acceptInvite": "Accept",
+    "accepted": "Invitation accepted",
+    "inviteTitle": "Invite someone",
+    "inviteDescription": "They will get full access to your pets — with their own login.",
+    "emailPlaceholder": "email@example.com",
+    "inviteButton": "Invite",
+    "invitedSuccess": "Invitation sent",
+    "membersTitle": "Your collaborators",
+    "noMembers": "No collaborators yet.",
+    "pending": "Pending",
+    "active": "Active",
+    "remove": "Remove",
+    "removed": "Collaborator removed",
+    "errorGeneric": "Something went wrong",
+    "invalidEmail": "Enter a valid email"
+  },
+  "activity": {
+    "title": "Activity",
+    "subtitle": "Who did what, and when",
+    "petActivityTitle": "Activity",
+    "empty": "No activity yet.",
+    "someone": "Someone",
+    "loadMore": "Load more",
+    "actions": {
+      "CREATE": "added",
+      "UPDATE": "edited",
+      "DELETE": "removed",
+      "INVITE": "invited",
+      "REVOKE": "removed",
+      "ACCEPT": "accepted"
+    },
+    "entities": {
+      "Pet": "pet",
+      "Exam": "exam",
+      "Treatment": "treatment",
+      "VaccineRecord": "vaccine",
+      "Event": "event",
+      "Symptom": "symptom",
+      "WeightEntry": "weight",
+      "Note": "note",
+      "Collaborator": "collaborator"
+    }
   }
 }

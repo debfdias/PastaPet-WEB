@@ -358,7 +358,9 @@
     },
     "success": {
       "profileUpdated": "Perfil atualizado com sucesso"
-    }
+    },
+    "manageCollaborators": "Gerenciar colaboradores",
+    "viewActivity": "Ver atividade"
   },
   "examModal": {
     "title": "Adicionar Exame",
@@ -713,5 +715,53 @@
       "training": "Treinamento"
     },
     "linkActive": "Link ativo"
+  },
+  "collaborators": {
+    "title": "Colaboradores",
+    "subtitle": "Pessoas que podem ajudar a cuidar dos seus pets",
+    "invitationsTitle": "Convites para você",
+    "invitedBy": "{name} convidou você para ajudar a cuidar dos pets",
+    "acceptInvite": "Aceitar",
+    "accepted": "Convite aceito",
+    "inviteTitle": "Convidar alguém",
+    "inviteDescription": "A pessoa terá acesso total aos seus pets — com o próprio login.",
+    "emailPlaceholder": "email@exemplo.com",
+    "inviteButton": "Convidar",
+    "invitedSuccess": "Convite enviado",
+    "membersTitle": "Seus colaboradores",
+    "noMembers": "Nenhum colaborador ainda.",
+    "pending": "Pendente",
+    "active": "Ativo",
+    "remove": "Remover",
+    "removed": "Colaborador removido",
+    "errorGeneric": "Algo deu errado",
+    "invalidEmail": "Informe um email válido"
+  },
+  "activity": {
+    "title": "Atividade",
+    "subtitle": "Quem fez o quê, e quando",
+    "petActivityTitle": "Atividade",
+    "empty": "Nenhuma atividade ainda.",
+    "someone": "Alguém",
+    "loadMore": "Carregar mais",
+    "actions": {
+      "CREATE": "adicionou",
+      "UPDATE": "editou",
+      "DELETE": "removeu",
+      "INVITE": "convidou",
+      "REVOKE": "removeu",
+      "ACCEPT": "aceitou"
+    },
+    "entities": {
+      "Pet": "pet",
+      "Exam": "exame",
+      "Treatment": "tratamento",
+      "VaccineRecord": "vacina",
+      "Event": "evento",
+      "Symptom": "sintoma",
+      "WeightEntry": "peso",
+      "Note": "nota",
+      "Collaborator": "colaborador"
+    }
   }
 }
