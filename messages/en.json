@@ -714,7 +714,10 @@
       "grooming": "Grooming",
       "training": "Training"
     },
-    "linkActive": "Link is active"
+    "linkActive": "Link is active",
+    "revokeConfirmTitle": "Revoke share link?",
+    "revokeConfirmText": "The public link stops working immediately, and anyone you shared it with loses access.",
+    "cancelAction": "Cancel"
   },
   "collaborators": {
     "title": "Collaborators",
@@ -735,7 +738,11 @@
     "remove": "Remove",
     "removed": "Collaborator removed",
     "errorGeneric": "Something went wrong",
-    "invalidEmail": "Enter a valid email"
+    "invalidEmail": "Enter a valid email",
+    "removeConfirmTitle": "Remove collaborator?",
+    "removeConfirmText": "{name} will lose access to all your pets. You can invite them again later.",
+    "confirmRemove": "Remove",
+    "cancel": "Cancel"
   },
   "activity": {
     "title": "Activity",

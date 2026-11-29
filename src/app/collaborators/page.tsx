@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 import { Users, UserPlus, Check, Trash2, Mail } from "lucide-react";
 import { ClipLoader } from "react-spinners";
 import { Button } from "@/components/ui/button";
+import ConfirmDialog from "@/components/ConfirmDialog";
 import {
   getCollaborators,
   getInvitations,
@@ -17,18 +19,23 @@ import {
 import { Collaborator, Invitation } from "@/types/collaborator";
 
 export default function CollaboratorsPage() {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
+  const router = useRouter();
   const t = useTranslations("collaborators");
   const [collaborators, setCollaborators] = useState<Collaborator[]>([]);
   const [invitations, setInvitations] = useState<Invitation[]>([]);
   const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [toRemove, setToRemove] = useState<Collaborator | null>(null);
 
   const token = session?.user?.token;
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!token) {
+      setLoading(false);
+      return;
+    }
     try {
       const [c, i] = await Promise.all([
         getCollaborators(token),
@@ -44,8 +51,16 @@ export default function CollaboratorsPage() {
   }, [token]);
 
   useEffect(() => {
+    // Wait for the session to resolve; send anonymous visitors (e.g. someone
+    // opening the invite link while logged out) to the login page, with a
+    // callback so they come back here to accept.
+    if (status === "loading") return;
+    if (status === "unauthenticated") {
+      router.push(`/login?callbackUrl=${encodeURIComponent("/collaborators")}`);
+      return;
+    }
     load();
-  }, [load]);
+  }, [status, load, router]);
 
   const handleInvite = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -195,7 +210,7 @@ export default function CollaboratorsPage() {
                         {c.status === "ACCEPTED" ? t("active") : t("pending")}
                       </span>
                       <button
-                        onClick={() => handleRevoke(c.id)}
+                        onClick={() => setToRemove(c)}
                         title={t("remove")}
                         className="cursor-pointer rounded-ctrl p-1.5 text-coral-fg hover:bg-coral-bg"
                       >
@@ -209,6 +224,27 @@ export default function CollaboratorsPage() {
           </section>
         </div>
       )}
+
+      <ConfirmDialog
+        open={!!toRemove}
+        title={t("removeConfirmTitle")}
+        description={
+          toRemove
+            ? t("removeConfirmText", {
+                name: toRemove.member?.fullName || toRemove.invitedEmail,
+              })
+            : ""
+        }
+        confirmLabel={t("confirmRemove")}
+        cancelLabel={t("cancel")}
+        icon={<Trash2 className="h-4 w-4" />}
+        onCancel={() => setToRemove(null)}
+        onConfirm={() => {
+          const id = toRemove?.id;
+          setToRemove(null);
+          if (id) handleRevoke(id);
+        }}
+      />
     </div>
   );
 }
