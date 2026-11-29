@@ -157,29 +157,40 @@ export default function CollaboratorsPanel() {
           </button>
         </div>
 
-        {inviteOpen && (
-          <form
-            onSubmit={handleInvite}
-            className="mb-4 rounded-ctrl bg-panel p-3"
-          >
-            <p className="mb-2 text-xs text-muted">{t("inviteDescription")}</p>
-            <div className="flex gap-2">
-              <div className="relative flex-1">
-                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={t("emailPlaceholder")}
-                  className="w-full rounded-ctrl border border-hair bg-surface py-2.5 pl-10 pr-3 text-ink placeholder:text-faint focus:border-mint focus:outline-none"
-                />
+        {/* Collapsible invite form: animates height via grid-rows 0fr -> 1fr */}
+        <div
+          className={`grid transition-all duration-300 ease-out ${
+            inviteOpen
+              ? "mb-4 grid-rows-[1fr] opacity-100"
+              : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <form
+              onSubmit={handleInvite}
+              className="rounded-ctrl bg-panel p-3"
+            >
+              <p className="mb-2 text-xs text-muted">
+                {t("inviteDescription")}
+              </p>
+              <div className="flex gap-2">
+                <div className="relative flex-1">
+                  <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder={t("emailPlaceholder")}
+                    className="w-full rounded-ctrl border border-hair bg-surface py-2.5 pl-10 pr-3 text-ink placeholder:text-faint focus:border-mint focus:outline-none"
+                  />
+                </div>
+                <Button type="submit" disabled={submitting}>
+                  {t("inviteButton")}
+                </Button>
               </div>
-              <Button type="submit" disabled={submitting}>
-                {t("inviteButton")}
-              </Button>
-            </div>
-          </form>
-        )}
+            </form>
+          </div>
+        </div>
 
         {collaborators.length === 0 ? (
           <p className="py-2 text-sm text-muted">{t("noMembers")}</p>

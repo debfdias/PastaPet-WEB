@@ -95,26 +95,24 @@ export default function ProfilePage() {
 
   return (
     <div className="py-8">
-      {/* Header */}
-      <div className="mb-6 flex items-center gap-4">
-        <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-tint text-xl font-extrabold text-deep">
-          {initials}
-        </div>
-        <div className="min-w-0">
-          <h1 className="truncate font-display text-2xl font-extrabold text-ink">
-            {displayName || t("title")}
-          </h1>
-          <p className="truncate text-sm text-muted">{session?.user?.email}</p>
-        </div>
-      </div>
-
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Left: profile settings */}
         <div>
           <div className="rounded-card border border-hair bg-surface p-6 shadow-card">
-            <h2 className="mb-4 font-display text-lg font-extrabold text-ink">
-              {t("title")}
-            </h2>
+            {/* User header, inside the card */}
+            <div className="mb-5 flex items-center gap-4 border-b border-hair pb-5">
+              <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-tint text-xl font-extrabold text-deep">
+                {initials}
+              </div>
+              <div className="min-w-0">
+                <h1 className="truncate font-display text-xl font-extrabold text-ink">
+                  {displayName || t("title")}
+                </h1>
+                <p className="truncate text-sm text-muted">
+                  {session?.user?.email}
+                </p>
+              </div>
+            </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
