@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
-import { Share2, Copy, Check, X } from "lucide-react";
+import { Share2, Copy, Check, X, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ConfirmDialog from "@/components/ConfirmDialog";
 import {
   getShareLink,
   createShareLink,
@@ -19,6 +20,7 @@ export default function ShareButton({ petId }: { petId: string }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [confirmRevoke, setConfirmRevoke] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -131,7 +133,7 @@ export default function ShareButton({ petId }: { petId: string }) {
                 </button>
               </div>
               <button
-                onClick={revoke}
+                onClick={() => setConfirmRevoke(true)}
                 disabled={loading}
                 className="w-full cursor-pointer rounded-ctrl border border-hair px-3 py-2 text-sm font-bold text-coral-fg transition-colors hover:bg-coral-bg disabled:opacity-50"
               >
@@ -145,6 +147,20 @@ export default function ShareButton({ petId }: { petId: string }) {
           )}
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmRevoke}
+        title={t("revokeConfirmTitle")}
+        description={t("revokeConfirmText")}
+        confirmLabel={t("revoke")}
+        cancelLabel={t("cancelAction")}
+        icon={<Trash2 className="h-4 w-4" />}
+        onCancel={() => setConfirmRevoke(false)}
+        onConfirm={() => {
+          setConfirmRevoke(false);
+          revoke();
+        }}
+      />
     </div>
   );
 }

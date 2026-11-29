@@ -714,7 +714,10 @@
       "grooming": "Cuidados",
       "training": "Treinamento"
     },
-    "linkActive": "Link ativo"
+    "linkActive": "Link ativo",
+    "revokeConfirmTitle": "Revogar link de compartilhamento?",
+    "revokeConfirmText": "O link público para de funcionar na hora, e quem você compartilhou perde o acesso.",
+    "cancelAction": "Cancelar"
   },
   "collaborators": {
     "title": "Colaboradores",

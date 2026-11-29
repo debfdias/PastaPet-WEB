@@ -714,7 +714,10 @@
       "grooming": "Grooming",
       "training": "Training"
     },
-    "linkActive": "Link is active"
+    "linkActive": "Link is active",
+    "revokeConfirmTitle": "Revoke share link?",
+    "revokeConfirmText": "The public link stops working immediately, and anyone you shared it with loses access.",
+    "cancelAction": "Cancel"
   },
   "collaborators": {
     "title": "Collaborators",
