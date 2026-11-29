@@ -769,6 +769,7 @@
       "WeightEntry": "peso",
       "Note": "nota",
       "Collaborator": "colaborador"
-    }
+    },
+    "seeAll": "Ver tudo"
   }
 }
