@@ -1,22 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 import Link from "next/link";
-import { Users, ChevronRight, Activity } from "lucide-react";
+import { Activity } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import CollaboratorsPanel from "@/components/CollaboratorsPanel";
+import ActivityFeed from "@/components/ActivityFeed";
 import { updateUser } from "@/services/users.service";
+import { getAccountActivity } from "@/services/audit.service";
+import { AuditLog } from "@/types/audit";
+
+const inputClass =
+  "w-full rounded-ctrl border border-hair bg-panel px-4 py-3 text-ink placeholder:text-faint transition-colors focus:border-mint focus:outline-none focus:ring-4 focus:ring-mint/15";
 
 export default function ProfilePage() {
   const { data: session, update: updateSession } = useSession();
   const t = useTranslations("userProfile");
+  const tActivity = useTranslations("activity");
 
   const [fullName, setFullName] = useState(session?.user?.fullName || "");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [activity, setActivity] = useState<AuditLog[]>([]);
+
+  const token = session?.user?.token;
+
+  useEffect(() => {
+    if (!token) return;
+    getAccountActivity(token, 1, 8)
+      .then((r) => setActivity(r.logs))
+      .catch(() => {});
+  }, [token]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,26 +57,18 @@ export default function ProfilePage() {
     setError(null);
 
     try {
-      await updateUser(
-        session.user.token,
-        session.user.id,
-        {
-          fullName,
-          ...(password && { password }),
-        }
-      );
-
-      // Update the session with new user data
-      await updateSession({
+      await updateUser(session.user.token, session.user.id, {
         fullName,
+        ...(password && { password }),
       });
+
+      await updateSession({ fullName });
 
       toast.success(t("success.profileUpdated"), {
         position: "top-right",
         autoClose: 3000,
       });
 
-      // Clear password fields after successful update
       setPassword("");
       setConfirmPassword("");
     } catch (err) {
@@ -70,100 +81,126 @@ export default function ProfilePage() {
     }
   };
 
+  const displayName = session?.user?.fullName || "";
+  const initials =
+    displayName
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join("")
+      .toUpperCase() ||
+    session?.user?.email?.[0]?.toUpperCase() ||
+    "?";
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="max-w-xl mx-auto p-6 bg-pet-card rounded-lg shadow-lg">
-        <h2 className="text-2xl font-bold mb-6">{t("title")}</h2>
+    <div className="py-8">
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Left: profile settings */}
+        <div>
+          <div className="rounded-card border border-hair bg-surface p-6 shadow-card">
+            {/* User header, inside the card */}
+            <div className="mb-5 flex items-center gap-4 border-b border-hair pb-5">
+              <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-tint text-xl font-extrabold text-deep">
+                {initials}
+              </div>
+              <div className="min-w-0">
+                <h1 className="truncate font-display text-xl font-extrabold text-ink">
+                  {displayName || t("title")}
+                </h1>
+                <p className="truncate text-sm text-muted">
+                  {session?.user?.email}
+                </p>
+              </div>
+            </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              {t("form.email")}
-            </label>
-            <input
-              type="email"
-              value={session?.user?.email || ""}
-              disabled
-              className="appearance-none relative block w-full p-3 dark:border-text-primary/20 border-gray-300 border rounded-lg bg-gray-100 dark:bg-gray-700 opacity-70 cursor-not-allowed"
-            />
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label className="mb-1.5 block text-sm font-bold text-ink">
+                  {t("form.email")}
+                </label>
+                <input
+                  type="email"
+                  value={session?.user?.email || ""}
+                  disabled
+                  className="w-full cursor-not-allowed rounded-ctrl border border-hair bg-panel px-4 py-3 text-muted"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-sm font-bold text-ink">
+                  {t("form.fullName")}
+                </label>
+                <input
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-sm font-bold text-ink">
+                  {t("form.newPassword")}
+                </label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className={inputClass}
+                  placeholder={t("form.passwordPlaceholder")}
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-sm font-bold text-ink">
+                  {t("form.confirmPassword")}
+                </label>
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  className={inputClass}
+                  placeholder={t("form.confirmPasswordPlaceholder")}
+                />
+              </div>
+
+              {error && <p className="text-sm text-coral-fg">{error}</p>}
+
+              <div className="flex justify-end">
+                <Button type="submit" disabled={isSubmitting}>
+                  {isSubmitting
+                    ? t("buttons.updating")
+                    : t("buttons.updateProfile")}
+                </Button>
+              </div>
+            </form>
           </div>
+        </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              {t("form.fullName")}
-            </label>
-            <input
-              type="text"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              className="appearance-none relative block w-full p-3 dark:border-text-primary/20 border-gray-300 border rounded-lg focus:outline-none focus:border-avocado-500 focus:z-10 sm:text-md bg-gray-100 dark:bg-gray-700"
-              required
-            />
-          </div>
+        {/* Right: collaborators + activity (fills down to the settings card) */}
+        <div className="flex flex-col gap-6">
+          <CollaboratorsPanel />
 
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              {t("form.newPassword")}
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="appearance-none relative block w-full p-3 dark:border-text-primary/20 border-gray-300 border rounded-lg focus:outline-none focus:border-avocado-500 focus:z-10 sm:text-md bg-gray-100 dark:bg-gray-700"
-              placeholder={t("form.passwordPlaceholder")}
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              {t("form.confirmPassword")}
-            </label>
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="appearance-none relative block w-full p-3 dark:border-text-primary/20 border-gray-300 border rounded-lg focus:outline-none focus:border-avocado-500 focus:z-10 sm:text-md bg-gray-100 dark:bg-gray-700"
-              placeholder={t("form.confirmPasswordPlaceholder")}
-            />
-          </div>
-
-          {error && <p className="text-red-500 text-sm">{error}</p>}
-
-          <div className="flex justify-end">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="px-6 py-2 bg-avocado-500 text-avocado-800 rounded-lg hover:bg-avocado-300 disabled:opacity-50 cursor-pointer font-semibold transition-colors duration-200"
-            >
-              {isSubmitting
-                ? t("buttons.updating")
-                : t("buttons.updateProfile")}
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <div className="max-w-xl mx-auto mt-4 space-y-3">
-        <Link
-          href="/collaborators"
-          className="flex items-center justify-between rounded-lg bg-pet-card p-5 shadow-lg transition-colors hover:opacity-90"
-        >
-          <span className="flex items-center gap-2 font-semibold text-ink">
-            <Users className="h-5 w-5 text-deep" />
-            {t("manageCollaborators")}
-          </span>
-          <ChevronRight className="h-5 w-5 text-faint" />
-        </Link>
-        <Link
-          href="/activity"
-          className="flex items-center justify-between rounded-lg bg-pet-card p-5 shadow-lg transition-colors hover:opacity-90"
-        >
-          <span className="flex items-center gap-2 font-semibold text-ink">
-            <Activity className="h-5 w-5 text-deep" />
-            {t("viewActivity")}
-          </span>
-          <ChevronRight className="h-5 w-5 text-faint" />
-        </Link>
+          <section className="flex flex-1 flex-col rounded-card border border-hair bg-surface p-5">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 font-display text-lg font-extrabold text-ink">
+                <Activity className="h-5 w-5 text-deep" />
+                {t("viewActivity")}
+              </h2>
+              <Link
+                href="/activity"
+                className="text-sm font-bold text-deep hover:text-forest"
+              >
+                {tActivity("seeAll")}
+              </Link>
+            </div>
+            <div className="flex-1 overflow-y-auto">
+              <ActivityFeed logs={activity} showPet />
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );
