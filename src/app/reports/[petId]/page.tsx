@@ -12,26 +12,35 @@ import ShareButton from "@/components/reports/ShareButton";
 import SymptomModal from "@/components/SymptomModal";
 import WeightModal from "@/components/WeightModal";
 import { getPetReport, getCachedReport } from "@/services/reports.service";
+import { getPetActivity } from "@/services/audit.service";
+import ActivityFeed from "@/components/ActivityFeed";
 import { printReport } from "@/lib/printReport";
 import { PetReport } from "@/types/report";
+import { AuditLog } from "@/types/audit";
 
 export default function PetReportPage() {
   const { petId } = useParams<{ petId: string }>();
   const router = useRouter();
   const { data: session } = useSession();
   const t = useTranslations("reports");
+  const tActivity = useTranslations("activity");
   // Seed from cache so returning to this page (e.g. after opening an exam
   // file) is instant and doesn't flash a loading spinner.
   const cached = getCachedReport(petId);
   const [report, setReport] = useState<PetReport | null>(cached ?? null);
   const [loading, setLoading] = useState(!cached);
+  const [activity, setActivity] = useState<AuditLog[]>([]);
   const [symptomOpen, setSymptomOpen] = useState(false);
   const [weightOpen, setWeightOpen] = useState(false);
 
   const load = useCallback(async () => {
     if (!session?.user?.token) return;
+    const token = session.user.token;
+    getPetActivity(token, petId, 1, 30)
+      .then((r) => setActivity(r.logs))
+      .catch(() => {});
     try {
-      const data = await getPetReport(session.user.token, petId);
+      const data = await getPetReport(token, petId);
       setReport(data);
     } catch {
       if (!getCachedReport(petId)) setReport(null);
@@ -89,6 +98,13 @@ export default function PetReportPage() {
       </div>
 
       <ReportView report={report} actions={actions} />
+
+      <section className="mt-6 rounded-card border border-hair bg-surface p-5 print:hidden">
+        <h2 className="mb-3 font-display text-lg font-extrabold text-ink">
+          {tActivity("petActivityTitle")}
+        </h2>
+        <ActivityFeed logs={activity} />
+      </section>
 
       <SymptomModal
         isOpen={symptomOpen}

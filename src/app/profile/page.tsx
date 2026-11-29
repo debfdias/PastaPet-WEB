@@ -5,7 +5,7 @@ import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 import Link from "next/link";
-import { Users, ChevronRight } from "lucide-react";
+import { Users, ChevronRight, Activity } from "lucide-react";
 import { updateUser } from "@/services/users.service";
 
 export default function ProfilePage() {
@@ -143,7 +143,7 @@ export default function ProfilePage() {
         </form>
       </div>
 
-      <div className="max-w-xl mx-auto mt-4">
+      <div className="max-w-xl mx-auto mt-4 space-y-3">
         <Link
           href="/collaborators"
           className="flex items-center justify-between rounded-lg bg-pet-card p-5 shadow-lg transition-colors hover:opacity-90"
@@ -151,6 +151,16 @@ export default function ProfilePage() {
           <span className="flex items-center gap-2 font-semibold text-ink">
             <Users className="h-5 w-5 text-deep" />
             {t("manageCollaborators")}
+          </span>
+          <ChevronRight className="h-5 w-5 text-faint" />
+        </Link>
+        <Link
+          href="/activity"
+          className="flex items-center justify-between rounded-lg bg-pet-card p-5 shadow-lg transition-colors hover:opacity-90"
+        >
+          <span className="flex items-center gap-2 font-semibold text-ink">
+            <Activity className="h-5 w-5 text-deep" />
+            {t("viewActivity")}
           </span>
           <ChevronRight className="h-5 w-5 text-faint" />
         </Link>

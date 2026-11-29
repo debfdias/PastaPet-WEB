@@ -352,7 +352,8 @@
     "success": {
       "profileUpdated": "Perfil atualizado com sucesso"
     },
-    "manageCollaborators": "Gerenciar colaboradores"
+    "manageCollaborators": "Gerenciar colaboradores",
+    "viewActivity": "Ver atividade"
   },
   "examModal": {
     "title": "Adicionar Exame",
@@ -728,5 +729,32 @@
     "removed": "Colaborador removido",
     "errorGeneric": "Algo deu errado",
     "invalidEmail": "Informe um email válido"
+  },
+  "activity": {
+    "title": "Atividade",
+    "subtitle": "Quem fez o quê, e quando",
+    "petActivityTitle": "Atividade",
+    "empty": "Nenhuma atividade ainda.",
+    "someone": "Alguém",
+    "loadMore": "Carregar mais",
+    "actions": {
+      "CREATE": "adicionou",
+      "UPDATE": "editou",
+      "DELETE": "removeu",
+      "INVITE": "convidou",
+      "REVOKE": "removeu",
+      "ACCEPT": "aceitou"
+    },
+    "entities": {
+      "Pet": "pet",
+      "Exam": "exame",
+      "Treatment": "tratamento",
+      "VaccineRecord": "vacina",
+      "Event": "evento",
+      "Symptom": "sintoma",
+      "WeightEntry": "peso",
+      "Note": "nota",
+      "Collaborator": "colaborador"
+    }
   }
 }
