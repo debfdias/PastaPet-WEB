@@ -735,7 +735,11 @@
     "remove": "Remover",
     "removed": "Colaborador removido",
     "errorGeneric": "Algo deu errado",
-    "invalidEmail": "Informe um email válido"
+    "invalidEmail": "Informe um email válido",
+    "removeConfirmTitle": "Remover colaborador?",
+    "removeConfirmText": "{name} vai perder o acesso a todos os seus pets. Você pode convidar de novo depois.",
+    "confirmRemove": "Remover",
+    "cancel": "Cancelar"
   },
   "activity": {
     "title": "Atividade",

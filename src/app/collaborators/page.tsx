@@ -26,6 +26,7 @@ export default function CollaboratorsPage() {
   const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [toRemove, setToRemove] = useState<Collaborator | null>(null);
 
   const token = session?.user?.token;
 
@@ -208,7 +209,7 @@ export default function CollaboratorsPage() {
                         {c.status === "ACCEPTED" ? t("active") : t("pending")}
                       </span>
                       <button
-                        onClick={() => handleRevoke(c.id)}
+                        onClick={() => setToRemove(c)}
                         title={t("remove")}
                         className="cursor-pointer rounded-ctrl p-1.5 text-coral-fg hover:bg-coral-bg"
                       >
@@ -220,6 +221,37 @@ export default function CollaboratorsPage() {
               </div>
             )}
           </section>
+        </div>
+      )}
+
+      {toRemove && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4">
+          <div className="w-full max-w-sm rounded-card bg-surface p-6">
+            <h2 className="mb-2 font-display text-xl font-extrabold text-ink">
+              {t("removeConfirmTitle")}
+            </h2>
+            <p className="mb-5 text-sm text-muted">
+              {t("removeConfirmText", {
+                name: toRemove.member?.fullName || toRemove.invitedEmail,
+              })}
+            </p>
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setToRemove(null)}>
+                {t("cancel")}
+              </Button>
+              <button
+                onClick={() => {
+                  const id = toRemove.id;
+                  setToRemove(null);
+                  handleRevoke(id);
+                }}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-btn bg-coral px-4 py-2 text-sm font-extrabold text-white transition-opacity hover:opacity-90"
+              >
+                <Trash2 className="h-4 w-4" />
+                {t("confirmRemove")}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
