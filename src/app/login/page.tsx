@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ClipLoader } from "react-spinners";
-import { Eye, EyeOff, Mail, Lock } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, CheckCircle2, AlertCircle } from "lucide-react";
 import { icons } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
 
@@ -20,8 +20,15 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
+  // Email-verification result passed by the API redirect (?verified=...).
+  const [verified, setVerified] = useState<string | null>(null);
   const router = useRouter();
   const t = useTranslations("login");
+
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("verified");
+    if (value) setVerified(value);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,6 +106,35 @@ export default function LoginPage() {
       {/* ---------- Form panel ---------- */}
       <div className="flex flex-col justify-center p-8 lg:p-14">
         <div className="mx-auto w-full max-w-md">
+          {verified === "1" && (
+            <div className="mb-6 flex items-start gap-3 rounded-ctrl border border-success-fg/20 bg-success-bg p-4">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-success-fg" />
+              <div>
+                <p className="font-bold text-success-fg">
+                  {t("verified.successTitle")}
+                </p>
+                <p className="text-sm text-success-fg/90">
+                  {t("verified.successText")}
+                </p>
+              </div>
+            </div>
+          )}
+          {verified && verified !== "1" && (
+            <div className="mb-6 flex items-start gap-3 rounded-ctrl border border-coral-fg/20 bg-coral-bg p-4">
+              <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-coral-fg" />
+              <div>
+                <p className="font-bold text-coral-fg">
+                  {t("verified.errorTitle")}
+                </p>
+                <p className="text-sm text-coral-fg/90">
+                  {verified === "expired"
+                    ? t("verified.expiredText")
+                    : t("verified.errorText")}
+                </p>
+              </div>
+            </div>
+          )}
+
           <h2 className="text-center font-display text-3xl font-extrabold text-ink lg:text-left lg:text-4xl">
             {t("title")}
           </h2>

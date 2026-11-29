@@ -32,6 +32,13 @@
     "errors": {
       "invalidCredentials": "Credenciais inválidas.",
       "somethingWentWrong": "Algo deu errado. Por favor, tente novamente."
+    },
+    "verified": {
+      "successTitle": "E-mail verificado!",
+      "successText": "Que bom te ver por aqui — seu e-mail foi verificado e sua conta está pronta. É só fazer login abaixo pra começar.",
+      "errorTitle": "Não conseguimos verificar seu e-mail",
+      "errorText": "Este link de verificação é inválido. Gere um novo, por favor.",
+      "expiredText": "Este link de verificação expirou. Gere um novo, por favor."
     }
   },
   "forgotPassword": {
