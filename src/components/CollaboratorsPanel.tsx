@@ -26,7 +26,7 @@ export default function CollaboratorsPanel() {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [toRemove, setToRemove] = useState<Collaborator | null>(null);
-  const [inviteOpen, setInviteOpen] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(true);
 
   const token = session?.user?.token;
 

@@ -179,11 +179,11 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* Right: collaborators + activity */}
-        <div className="space-y-6">
+        {/* Right: collaborators + activity (fills down to the settings card) */}
+        <div className="flex flex-col gap-6">
           <CollaboratorsPanel />
 
-          <section className="rounded-card border border-hair bg-surface p-5">
+          <section className="flex flex-1 flex-col rounded-card border border-hair bg-surface p-5">
             <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 font-display text-lg font-extrabold text-ink">
                 <Activity className="h-5 w-5 text-deep" />
@@ -196,7 +196,9 @@ export default function ProfilePage() {
                 {tActivity("seeAll")}
               </Link>
             </div>
-            <ActivityFeed logs={activity} showPet />
+            <div className="flex-1 overflow-y-auto">
+              <ActivityFeed logs={activity} showPet />
+            </div>
           </section>
         </div>
       </div>
